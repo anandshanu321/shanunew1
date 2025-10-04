@@ -1,0 +1,237 @@
+(Q 1). What is Query Parameter?
+
+Ans:- A query parameter is a key-value pair that is added to the URL in order to pass additional information to the server when making a request.
+ Query parameters are commonly used in GET requests to filter or specify certain data
+ 
+ (Q 2).What is Authentication and Authorization?
+ 
+ Ans:-Authentication is the process of verifying the identity of a user, device, or system. Essentially, it answers the question: "Who are you?"
+ 
+ Authorization is the process of granting or denying access to resources based on the user's identity and privileges.
+ Once the user is authenticated, authorization determines what the user is allowed to do within the system.
+ 
+ (Q 3). What are the types of Authorization?
+ 
+ 1.No Auth:-No authentication is required to access the resource or API.(piblic API)
+ 
+ 2.Basic Auth:-A simple authentication method where the client sends a username and password with each request
+ 
+ 3. Bearer Token :-A bearer token is a type of access token used in HTTP requests to authenticate the user.
+ 
+ 4. JWT Bearer :-A specific type of Bearer Token that uses JSON Web Tokens (JWT). 
+                 A JSON Web Token (JWT) is a self-contained token used for authentication. It's often used with bearer tokens.it expires default after 7 days
+ 
+ 5.Digest Auth:-A more secure version of Basic Auth. It uses a hash function to encrypt the credentials before sending them over the network.it added automatic authorization header
+ 
+ 6.OAuth 1.0:- The user gives authorization to a third-party application using a token. OAuth 1.0 uses request tokens and access tokens.encrypted algorighthim uses
+ 
+ 7.OAuth 2.0 :-A more streamlined and popular version of OAuth. 
+ It’s an open standard for authorization, where access tokens are issued after the user grants permission.On every hit its token expire
+ 
+ 8. Api key :-An API key is a unique identifier that is passed with the API request to authenticate the client.third party api.
+ 
+( Q 4).Difference between client and server?
+ 
+ Ans :-server is backend and client is frontend
+ 
+ (Q 5).Difference between webservices and microservices?
+ 
+ Ans : A Web Service is a standardized way of integrating web-based applications over the internet or an intranet.
+ 
+ Microservices is an architectural style where a large application is broken down into smaller, 
+ self-contained services that are independently deployable and scalable
+ 
+ (Q 6).What is RestApi (Representational State Transfer) and Soap (Simple Object Access Protocol)
+ 
+ Ans :-REST is an architectural style for designing networked applications. 
+ It operates over HTTP (the standard web protocol) and relies on a stateless communication model.
+ 
+ 
+ 
+ SOAP is a protocol for exchanging structured information in the implementation of web services. Unlike REST, which is an architectural style, 
+ SOAP is a specific messaging protocol with a strict set of rules.
+SOAP relies on XML messages for communication
+
+Response Code
+
+
+
+
+
+1xx: Informational Responses
+These codes indicate that the server has received the request and is continuing the process.
+
+100 Continue: The initial part of a request has been received, and the client should continue sending the remainder of the request.
+
+101 Switching Protocols: The server is switching protocols according to the client's request.
+
+102 Processing: The server has received and is processing the request, but no response is available yet (commonly used in WebDAV).
+
+103 Early Hints: The server is sending preliminary information (such as headers) before the full response is available.
+
+
+
+2xx: Successful Responses
+These codes indicate that the request was successfully processed.
+
+200 OK: The request has been successfully processed. This is the most common successful response.
+
+201 Created: The request was successful, and as a result, a new resource was created (e.g., after a POST request).
+
+202 Accepted: The request has been accepted for processing, but the processing has not been completed yet.
+
+203 Non-Authoritative Information: The request was successful, but the returned information may be from a cached copy.
+
+204 No Content: The request was successful, but there is no content to return (commonly used for DELETE requests).
+
+205 Reset Content: The request was successful, but the client should reset the view or form that caused the request.
+
+206 Partial Content: The server is delivering part of the resource (often used with range requests for large files).
+
+207 Multi-Status: Used in WebDAV to return multiple status codes in response to a single request.
+
+208 Already Reported: Used in WebDAV to indicate that a previous response body already contains the relevant information.
+
+226 IM Used: The server has fulfilled a request for a resource and the response is a result of an operation on the data (used in HTTP's delta encoding).
+
+3xx: Redirection Responses
+
+These codes indicate that further action is needed to fulfill the request.
+
+300 Multiple Choices: The request has more than one possible response. The user or client can choose one of them.
+
+301 Moved Permanently: The resource has been permanently moved to a new URL. Future requests should be directed to this new URL.
+
+302 Found (Previously "Moved Temporarily"): The resource has temporarily moved to a different URL, but future requests should still use the original URL.
+
+303 See Other: The response to the request can be found at a different URL. This is often used after a POST request to redirect the user to a different page.
+
+304 Not Modified: The resource has not been modified since the last request, so no new data is returned.
+
+305 Use Proxy: The requested resource must be accessed through a proxy. This code is now deprecated.
+
+306 Switch Proxy: No longer used. Originally meant to indicate that the client should switch to a different proxy.
+
+307 Temporary Redirect: The resource is temporarily located at a different URL, but future requests should use the original URL.
+
+308 Permanent Redirect: The resource has permanently moved to a new URL, and future requests should use this URL.
+
+4xx: Client Errors
+These codes indicate that the client made an error in the request.
+
+400 Bad Request: The server could not understand the request due to invalid syntax.
+
+401 Unauthorized: The client must authenticate to access the requested resource.
+
+402 Payment Required: Reserved for future use. It was originally meant to indicate that payment is required to access the resource.
+
+403 Forbidden: The server understands the request, but it refuses to authorize it. The client does not have permission to access the resource.
+
+404 Not Found: The requested resource could not be found on the server.
+
+405 Method Not Allowed: The HTTP method used in the request is not supported by the resource (e.g., sending a POST request to a resource that only allows GET).
+
+406 Not Acceptable: The requested resource is capable of generating only content not acceptable according to the Accept headers sent in the request.
+
+407 Proxy Authentication Required: The client must authenticate with a proxy to access the resource.
+
+408 Request Timeout: The server timed out waiting for the request from the client.
+
+409 Conflict: The request could not be completed due to a conflict with the current state of the resource (e.g., trying to create a duplicate resource).
+
+410 Gone: The resource is no longer available and will not be available again.
+
+411 Length Required: The server requires the Content-Length header to be set in the request.
+
+412 Precondition Failed: A precondition set in the request headers was not met (e.g., If-None-Match).
+
+413 Payload Too Large: The request is larger than the server is willing or able to process.
+
+414 URI Too Long: The URL requested is too long for the server to process.
+
+415 Unsupported Media Type: The server does not support the media type of the request (e.g., sending an unsupported file format).
+
+416 Range Not Satisfiable: The client requested a range of data that is not available (e.g., requesting part of a file that doesn't exist).
+
+417 Expectation Failed: The server cannot meet the requirements of the Expect header in the request.
+
+418 I'm a teapot: A humorous status code defined in the RFC 2324, used as an April Fool's joke. The server is a teapot and cannot make coffee.
+
+421 Misdirected Request: The request was directed to a server that is not able to produce a response.
+
+422 Unprocessable Entity: The request was well-formed, but the server was unable to follow through due to semantic errors (e.g., invalid form data).
+
+423 Locked: The resource is locked (used in WebDAV).
+
+424 Failed Dependency: The request failed due to the failure of a previous request (used in WebDAV).
+
+425 Too Early: The server is unwilling to risk processing a request that might be replayed (used in HTTP/2).
+
+426 Upgrade Required: The client should upgrade to a different protocol (e.g., switching from HTTP to HTTPS).
+
+427 Unassigned: Reserved for future use.
+
+428 Precondition Required: The server requires the request to be conditional.
+
+429 Too Many Requests: The user has sent too many requests in a given amount of time.
+
+431 Request Header Fields Too Large: The server is unwilling to process the request because its header fields are too large.
+
+451 Unavailable For Legal Reasons: The resource is unavailable due to legal reasons (e.g., censorship).
+
+5xx: Server Errors
+
+These codes indicate that the server has encountered an error while processing the request.
+
+500 Internal Server Error: A generic error message indicating that the server encountered an unexpected condition.
+
+501 Not Implemented: The server does not support the functionality required to fulfill the request.
+
+502 Bad Gateway: The server received an invalid response from the upstream server while acting as a gateway.
+
+503 Service Unavailable: The server is temporarily unable to handle the request, often due to overload or maintenance.
+
+504 Gateway Timeout: The server did not receive a timely response from an upstream server while acting as a gateway.
+
+505 HTTP Version Not Supported: The server does not support the HTTP protocol version used in the request.
+
+506 Variant Also Negotiates: The server has an internal configuration error.
+
+507 Insufficient Storage: The server is unable to store the representation needed to complete the request.
+
+508 Loop Detected: The server detected an infinite loop while processing a request (used in WebDAV).
+
+510 Not Extended: The server requires further extensions to fulfill the request.
+
+511 Network Authentication Required: The client needs to authenticate to access the network (used in Wi-Fi networks).
+
+Summary
+Category	Status Codes
+1xx	Informational (e.g., 100, 101, 102)
+2xx	Success (e.g., 200, 201, 204, 206)
+3xx	Redirection (e.g., 301, 302, 304, 307)
+4xx	Client Error (e.g., 400, 401, 404, 403, 409)
+5xx	Server Error (e.g., 500, 502, 503, 504)
+Each HTTP status code provides important information about how an API request was processed and helps both developers and end-users understand the outcome of their request.
+
+Q 7.What is API testing, and why is it important?
+ 
+ API Testing is the process of verifying and validating the functionality, security, reliability, and performance of an Application Programming Interface (API). 
+ 
+ It ensures that the API behaves as expected when receiving requests and returning responses
+
+ Q 8.What is Api Chaining ?
+ 
+ API chaining is a concept where multiple API calls are made in a sequence, often where the output of one API call is used as the input for the next one.
+ 
+ EX- Ecommerce site
+ 
+ Q 9. What is Api Paramerization ?
+ 
+ Ans : API parametrization refers to the practice of passing dynamic parameters or variables to an API call in order to customize or control the behavior of that API
+ 
+ Q 10. What is Swagger document ?
+ 
+ Ans : A Swagger document (or OpenAPI Specification) is basically a blueprint that describes how an API works. 
+ 
+ It helps developers and machines understand how to communicate with the API effectively, saving time and making the whole process smoother.
